@@ -1,0 +1,38 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>com.ctjsoft.devops.issue-link-push</id>
+    <name>Issue Link Push</name>
+    <vendor email="support@ctjsoft.com" url="https://devops.ctjsoft.com">CTJSOFT</vendor>
+
+    <description><![CDATA[
+    规范化 Git Push 流程，关联 DevOps 工作项并自动登记工时。
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Issue Link Push Notification" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="com.ctjsoft.devops.plugin.MainGroup" text="Issue Link Push" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </group>
+
+        <action id="com.ctjsoft.devops.plugin.action.InitializeDevOpsAccountAction"
+                class="com.ctjsoft.devops.plugin.action.InitializeDevOpsAccountAction"
+                text="初始化 DevOps 账号"
+                description="录入并保存 DevOps 用户名和密文密码">
+            <add-to-group group-id="com.ctjsoft.devops.plugin.MainGroup" anchor="first"/>
+        </action>
+
+        <action id="com.ctjsoft.devops.plugin.action.PushWithDevOpsTaskAction"
+                class="com.ctjsoft.devops.plugin.action.PushWithDevOpsTaskAction"
+                text="关联 DevOps 任务并推送"
+                description="选择工作项、生成 commit message 并推送">
+            <add-to-group group-id="com.ctjsoft.devops.plugin.MainGroup" anchor="after" relative-to-action="com.ctjsoft.devops.plugin.action.InitializeDevOpsAccountAction"/>
+            <add-to-group group-id="Vcs.Push.Actions" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>
