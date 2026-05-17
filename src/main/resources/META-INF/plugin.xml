@@ -13,6 +13,17 @@
 
     <extensions defaultExtensionNs="com.intellij">
         <notificationGroup id="Issue Link Push Notification" displayType="BALLOON"/>
+        
+        <!-- 侧边栏 ToolWindow -->
+        <toolWindow
+            id="DevOps Push"
+            secondary="false"
+            anchor="right"
+            factoryClass="com.ctjsoft.devops.plugin.ui.DevOpsToolWindowFactory"
+            icon="AllIcons.Vcs.Branch"
+            canCloseContents="true">
+            <description>DevOps 工作项关联与 Git 推送</description>
+        </toolWindow>
     </extensions>
 
     <actions>
